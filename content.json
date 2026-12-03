@@ -29,6 +29,16 @@
       "buttonLabel": "Get in touch",
       "buttonLink": "#contact",
       "delaySeconds": 6
+    },
+    "awards": {
+      "name": "2025 Torchie Awards",
+      "source": "https://community.braze.com/discussion/5246/announcing-the-2025-torchie-awards-finalists",
+      "logo": "https://cdn.sanity.io/images/b7pblshe/marketing-prod/a871ef5dc9e894d320555710664c2e67f03dad70-1000x1000.png?w=200&auto=format",
+      "projects": [
+        "hbo-max-pre-finale-voting",
+        "tnt-sports-crm-including-paris-2024",
+        "max-rewind-2024"
+      ]
     }
   },
   "sections": [
@@ -340,6 +350,7 @@
           "intro": "CRM from onboarding to win-back.",
           "projects": [
             "tnt-sports-crm-including-paris-2024",
+            "max-rewind-2024",
             "hbo-max-lifecycle-email",
             "barbie-pre-premiere-campaign",
             "futurelearn-scholarship",
@@ -352,6 +363,7 @@
           "name": "Web & app journeys",
           "intro": "Landing pages, product copy and in-app journeys.",
           "projects": [
+            "hbo-max-pre-finale-voting",
             "hbo-max-and-tnt-sports",
             "a-knight-of-the-seven-kingdoms-gamified-journey",
             "milano-cortina-2026-interactive-campaign",
@@ -1158,7 +1170,12 @@
         ],
         "note": "Compared with a control group who didn’t get the campaigns."
       },
-      "cardTitle": "TNT Sports CRM"
+      "cardTitle": "TNT Sports CRM",
+      "award": {
+        "category": "Campaign of the Year",
+        "campaign": "Paris Summer Olympics",
+        "source": "https://community.braze.com/discussion/5290/2025-torchie-awards-our-final-categories-the-peoples-choice"
+      }
     },
     {
       "title": "Milano Cortina 2026 Interactive Campaign",
@@ -2085,6 +2102,42 @@
           "h": 1908
         }
       ]
+    },
+    {
+      "id": "hbo-max-pre-finale-voting",
+      "title": "Pre-finale Voting IAMs",
+      "cardTitle": "Pre-finale Voting",
+      "tag": "CRM, In-app",
+      "meta": "HBO Max · Interactive in-app campaign",
+      "industry": "Film & TV",
+      "body": [
+        "I contributed to HBO Max’s interactive pre-finale voting campaign as part of the creative team.",
+        "Ahead of finales for shows including House of the Dragon and The White Lotus, viewers were invited to predict what would happen next. Their answers led to personalised viewing recommendations, turning in-app messaging into an extension of the story."
+      ],
+      "images": [],
+      "award": {
+        "category": "Creative Excellence",
+        "campaign": "Pre-finale Voting IAMs",
+        "source": "https://community.braze.com/discussion/5290/2025-torchie-awards-our-final-categories-the-peoples-choice"
+      }
+    },
+    {
+      "id": "max-rewind-2024",
+      "title": "Max Rewind 2024",
+      "cardTitle": "Max Rewind 2024",
+      "tag": "CRM, Campaign",
+      "meta": "Max · Personalised year-in-review",
+      "industry": "Film & TV",
+      "body": [
+        "I contributed to Max Rewind 2024 as part of the creative team.",
+        "The global campaign turned subscribers’ individual viewing histories into an interactive year-end recap, celebrating the stories they had watched and giving them a personalised look back at their year on Max."
+      ],
+      "images": [],
+      "award": {
+        "category": "Collaborative Team of the Year",
+        "campaign": "Max Rewind 2024",
+        "source": "https://community.braze.com/discussion/5290/2025-torchie-awards-our-final-categories-the-peoples-choice"
+      }
     }
   ]
 }
