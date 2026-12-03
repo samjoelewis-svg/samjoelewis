@@ -87,6 +87,34 @@ const projById = id => C.projects.find(p => p.id === id);
 const projIdx = id => C.projects.findIndex(p => p.id === id);
 const thumbOf = p => p.thumb || (p.images && p.images[0] && p.images[0].src) || (p.video && p.video.poster) || "";
 
+
+// Torchie recognition: reuse the site's existing project links and type system.
+function awardsStrip() {
+  const a = C.site.awards;
+  if (!a) return "";
+  const ps = (a.projects || []).map(projById).filter(p => p && p.award);
+  if (!ps.length) return "";
+  return `<aside class="wrap awards-wrap" aria-label="Awards and recognition">
+    <div class="awards-strip">
+      <a class="awards-brand" href="${esc(safeUrl(a.source))}"${ext(a.source)}>
+        <img src="${esc(safeUrl(a.logo))}" alt="Braze" width="56" height="56" decoding="async">
+        <span>${esc(a.name)}</span>
+      </a>
+      ${ps.map(p => `<a class="awards-item" href="#work/${esc(p.id)}" data-project="${esc(p.id)}">
+        <small>Finalist</small><strong>${esc(p.award.category)}</strong><span>${esc(p.award.campaign)}</span>
+      </a>`).join("")}
+    </div>
+  </aside>`;
+}
+function projectAward(p) {
+  if (!p.award || !C.site.awards) return "";
+  const a = C.site.awards;
+  return `<a class="project-award" href="${esc(safeUrl(p.award.source || a.source))}"${ext(p.award.source || a.source)}>
+    <img src="${esc(safeUrl(a.logo))}" alt="Braze" width="40" height="40" decoding="async">
+    <span><strong>${esc(p.award.category)} · Finalist</strong><small>${esc(a.name)}</small></span>
+  </a>`;
+}
+
 /* ---------- section types ---------- */
 const S = {};
 S.hero = (s, i) => `
@@ -275,7 +303,7 @@ function render() {
     ? `<div class="announce" data-path="site.announcement.text">${s.announcement.link ? `<a href="${esc(safeUrl(s.announcement.link))}">${esc(s.announcement.text)}</a>` : esc(s.announcement.text)}</div>` : "";
   const body = visibleSections().map(([x, i]) => {
     const fn = S[x.type]; if (!fn) return "";
-    return `<section id="${esc(x.id)}" class="sec t-${esc(x.type)} bg-${BGS.includes(x.bg) ? x.bg : "cream"}${x.hidden ? " is-hidden" : ""}" data-section="${i}">${fn(x, i)}${blocks(x, i)}</section>`;
+    return `<section id="${esc(x.id)}" class="sec t-${esc(x.type)} bg-${BGS.includes(x.bg) ? x.bg : "cream"}${x.hidden ? " is-hidden" : ""}" data-section="${i}">${fn(x, i)}${blocks(x, i)}${x.id === "home" ? awardsStrip() : ""}</section>`;
   }).join("");
   $("#app").innerHTML = `${ann}
     <header class="header" id="top">
@@ -536,6 +564,7 @@ function projectHTML(p) {
       <div class="wrap proj-head">
         <div class="proj-meta">${O.edit ? T("span", `${B}.tag`, p.tag, "pill") : tagPills(p.tag, "pill")}${T("span", `${B}.meta`, p.meta)}</div>
         ${T("h1", `${B}.title`, p.title, "display proj-title")}
+        ${projectAward(p)}
         ${p.quote || O.edit ? T("p", `${B}.quote`, p.quote ? p.quote : "", "display proj-quote") : ""}
         ${p.quote2 ? T("p", `${B}.quote2`, p.quote2, "display proj-quote") : ""}
       </div>
